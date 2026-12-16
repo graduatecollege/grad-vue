@@ -14,6 +14,11 @@ const textValue = ref("");
             description="A text input component."
             component="GTextInput"
             :props-config="{
+                icon: {
+                    type: 'string',
+                    label: 'CSS classes for a decorative leading icon, e.g. \'fa-solid fa-envelope\'.',
+                    default: null
+                },
                 label: {
                     type: 'string',
                     label: 'Label',
@@ -58,6 +63,10 @@ const textValue = ref("");
         >
             <template #props><figure class="highlighted-code">
 <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0"><code><span class="line"><span style="color:#0000FF">type</span><span style="color:#267F99"> Props</span><span style="color:#000000"> = &lcub;</span></span>
+<span class="line"><span style="color:#008000">    /**</span></span>
+<span class="line"><span style="color:#008000">     * CSS classes for a decorative leading icon, e.g. "fa-solid fa-envelope".</span></span>
+<span class="line"><span style="color:#008000">     */</span></span>
+<span class="line"><span style="color:#001080">    icon</span><span style="color:#000000">?: </span><span style="color:#267F99">string</span><span style="color:#000000">;</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>
 <span class="line"><span style="color:#008000">     * Label</span></span>
 <span class="line"><span style="color:#008000">     */</span></span>

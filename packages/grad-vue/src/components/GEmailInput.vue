@@ -13,6 +13,11 @@ import GTextInput from "./GTextInput.vue";
 
 type Props = {
     /**
+     * CSS classes for a decorative leading icon
+     * @demo
+     */
+    icon?: string;
+    /**
      * Label
      * @demo Email Input
      */
@@ -64,6 +69,7 @@ const model = defineModel<string | null>({ type: String });
 <template>
     <GTextInput
         v-model="model"
+        :icon="icon"
         :name="name"
         :label="label"
         :placeholder="placeholder"

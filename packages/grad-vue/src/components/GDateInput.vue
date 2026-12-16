@@ -17,6 +17,11 @@ import GTextInput from "./GTextInput.vue";
 
 type Props = {
     /**
+     * CSS classes for a decorative leading icon
+     * @demo
+     */
+    icon?: string;
+    /**
      * Label
      * @demo Date Input
      */
@@ -73,6 +78,7 @@ const model = defineModel<string | null>({ type: String });
 <template>
     <GTextInput
         v-model="model"
+        :icon="icon"
         :name="props.name"
         :label="props.label"
         :placeholder="props.placeholder"

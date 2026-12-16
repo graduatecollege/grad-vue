@@ -27,6 +27,11 @@ defineOptions({
 
 type Props = {
     /**
+     * CSS classes for a decorative leading icon, e.g. "fa-solid fa-envelope".
+     * @demo
+     */
+    icon?: string;
+    /**
      * Label
      * @demo Text Input Label
      */
@@ -210,6 +215,7 @@ function onKeydown(e: KeyboardEvent) {
             <span v-if="props.prefix" class="g-text-input-prefix">{{
                 props.prefix
             }}</span>
+            <span v-if="icon" class="g-text-input-icon" :class="icon" aria-hidden="true"></span>
             <input
                 :value="model"
                 :placeholder="props.placeholder"
@@ -299,6 +305,12 @@ g-text-input {
 }
 .g-text-input:focus {
     outline: none;
+}
+.g-text-input-icon {
+    flex-shrink: 0;
+    margin-inline-start: 0.6875rem;
+    color: var(--g-surface-600);
+    font-size: 0.875rem;
 }
 .g-text-input-has-error {
     .g-text-input-field-wrapper {

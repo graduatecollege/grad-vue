@@ -4,6 +4,14 @@ import { mnt, testAccessibility } from "./test-utils";
 
 describe("GTextInput", () => {
     describe("Functional Tests", () => {
+        it("renders a decorative leading icon on request", async () => {
+            const wrapper = mnt(GTextInput, { props: { label: "Distance", prefix: "~", suffix: "miles" } });
+            const input = wrapper.instance.getByRole("textbox", { name: "Distance" }).element();
+            const field = input.parentElement!;
+            expect(field.querySelector(".g-text-input-icon")).toBeNull();
+            wrapper.setProps({ icon: "fa-solid fa-location-dot" });
+            await expect.element(wrapper.instance.locator(".fa-solid.fa-location-dot")).toHaveAttribute("aria-hidden", "true");
+        });
         it("renders with placeholder", async () => {
             const wrapper = mnt(GTextInput, {
                 props: {

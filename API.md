@@ -336,6 +336,10 @@ with a `GForm`.
 ```typescript
 type Props = {
     /**
+     * CSS classes for a decorative leading icon
+     */
+    icon?: string;
+    /**
      * Label
      */
     label?: string;
@@ -388,6 +392,10 @@ with a `GForm`.
 
 ```typescript
 type Props = {
+    /**
+     * CSS classes for a decorative leading icon
+     */
+    icon?: string;
     /**
      * Label
      */
@@ -531,6 +539,10 @@ proper email validation and mobile keyboard optimization.
 
 ```typescript
 type Props = {
+    /**
+     * CSS classes for a decorative leading icon
+     */
+    icon?: string;
     /**
      * Label
      */
@@ -1877,6 +1889,10 @@ Multiple errors will all be displayed.
 
 ```typescript
 type Props = {
+    /**
+     * CSS classes for a decorative leading icon, e.g. "fa-solid fa-envelope".
+     */
+    icon?: string;
     /**
      * Label
      */
