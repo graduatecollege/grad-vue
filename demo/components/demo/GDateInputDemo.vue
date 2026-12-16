@@ -15,6 +15,15 @@ const dateValue = ref("");
             description="A date input component using the browser's native date picker."
             component="GDateInput"
             :props-config="{
+                variant: {
+                    type: 'select',
+                    label: 'Text input style variant',
+                    default: null,
+                    options: [
+                        'default',
+                        'compact'
+                    ]
+                },
                 icon: {
                     type: 'string',
                     label: 'CSS classes for a decorative leading icon',
@@ -49,6 +58,10 @@ const dateValue = ref("");
         >
             <template #props><figure class="highlighted-code">
 <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0"><code><span class="line"><span style="color:#0000FF">type</span><span style="color:#267F99"> Props</span><span style="color:#000000"> = &lcub;</span></span>
+<span class="line"><span style="color:#008000">    /**</span></span>
+<span class="line"><span style="color:#008000">     * Text input style variant</span></span>
+<span class="line"><span style="color:#008000">     */</span></span>
+<span class="line"><span style="color:#001080">    variant</span><span style="color:#000000">?: </span><span style="color:#A31515">"default"</span><span style="color:#000000"> | </span><span style="color:#A31515">"compact"</span><span style="color:#000000">;</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>
 <span class="line"><span style="color:#008000">     * CSS classes for a decorative leading icon</span></span>
 <span class="line"><span style="color:#008000">     */</span></span>

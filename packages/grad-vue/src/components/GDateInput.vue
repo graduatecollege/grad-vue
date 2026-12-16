@@ -17,6 +17,11 @@ import GTextInput from "./GTextInput.vue";
 
 type Props = {
     /**
+     * Text input style variant
+     * @demo
+     */
+    variant?: "default" | "compact";
+    /**
      * CSS classes for a decorative leading icon
      * @demo
      */
@@ -78,6 +83,7 @@ const model = defineModel<string | null>({ type: String });
 <template>
     <GTextInput
         v-model="model"
+        :variant="variant"
         :icon="icon"
         :name="props.name"
         :label="props.label"

@@ -14,6 +14,15 @@ const textValue = ref("");
             description="A text input component."
             component="GTextInput"
             :props-config="{
+                variant: {
+                    type: 'select',
+                    label: 'Compact uses smaller type and a thin neutral border.',
+                    default: null,
+                    options: [
+                        'default',
+                        'compact'
+                    ]
+                },
                 icon: {
                     type: 'string',
                     label: 'CSS classes for a decorative leading icon, e.g. \'fa-solid fa-envelope\'.',
@@ -63,6 +72,10 @@ const textValue = ref("");
         >
             <template #props><figure class="highlighted-code">
 <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0"><code><span class="line"><span style="color:#0000FF">type</span><span style="color:#267F99"> Props</span><span style="color:#000000"> = &lcub;</span></span>
+<span class="line"><span style="color:#008000">    /**</span></span>
+<span class="line"><span style="color:#008000">     * Compact uses smaller type and a thin neutral border.</span></span>
+<span class="line"><span style="color:#008000">     */</span></span>
+<span class="line"><span style="color:#001080">    variant</span><span style="color:#000000">?: </span><span style="color:#A31515">"default"</span><span style="color:#000000"> | </span><span style="color:#A31515">"compact"</span><span style="color:#000000">;</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>
 <span class="line"><span style="color:#008000">     * CSS classes for a decorative leading icon, e.g. "fa-solid fa-envelope".</span></span>
 <span class="line"><span style="color:#008000">     */</span></span>

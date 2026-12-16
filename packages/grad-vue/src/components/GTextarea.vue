@@ -29,6 +29,11 @@ defineOptions({
 
 type Props = {
     /**
+     * Compact uses smaller type and a thin neutral border.
+     * @demo
+     */
+    variant?: "default" | "compact";
+    /**
      * Label
      * @demo Textarea Label
      */
@@ -183,7 +188,7 @@ function onPaste(e: ClipboardEvent) {
 <template>
     <div
         class="g-textarea-wrap"
-        :class="{ 'g-textarea-has-error': hasErrors }"
+        :class="{ 'g-textarea-has-error': hasErrors, 'g-textarea-compact': variant === 'compact' }"
     >
         <label
             v-if="props.label"
@@ -280,6 +285,25 @@ g-textarea {
     outline: 2px solid var(--g-primary-500);
     box-shadow: 0 0 0 2px var(--g-info-200);
     outline-offset: 2px;
+}
+
+.g-textarea-compact {
+    .g-textarea-label {
+        margin-bottom: 0.375rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+    .g-textarea-instructions {
+        margin: 0 0 0.5rem;
+        color: var(--g-surface-700);
+        font-size: 0.75rem;
+    }
+    .g-textarea {
+        min-width: 0;
+        padding: 0.5rem 0.6875rem;
+        font-size: 0.875rem;
+        border: 1px solid var(--g-surface-800);
+    }
 }
 
 .g-textarea-has-error .g-textarea {

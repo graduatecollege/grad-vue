@@ -14,6 +14,15 @@ const textareaValue = ref("");
             description="A multi-line plain text input."
             component="GTextarea"
             :props-config="{
+                variant: {
+                    type: 'select',
+                    label: 'Compact uses smaller type and a thin neutral border.',
+                    default: null,
+                    options: [
+                        'default',
+                        'compact'
+                    ]
+                },
                 label: {
                     type: 'string',
                     label: 'Label',
@@ -70,6 +79,10 @@ const textareaValue = ref("");
             </template>
         <template #props><figure class="highlighted-code">
 <pre class="shiki light-plus" style="background-color:#FFFFFF;color:#000000" tabindex="0"><code><span class="line"><span style="color:#0000FF">type</span><span style="color:#267F99"> Props</span><span style="color:#000000"> = &lcub;</span></span>
+<span class="line"><span style="color:#008000">    /**</span></span>
+<span class="line"><span style="color:#008000">     * Compact uses smaller type and a thin neutral border.</span></span>
+<span class="line"><span style="color:#008000">     */</span></span>
+<span class="line"><span style="color:#001080">    variant</span><span style="color:#000000">?: </span><span style="color:#A31515">"default"</span><span style="color:#000000"> | </span><span style="color:#A31515">"compact"</span><span style="color:#000000">;</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>
 <span class="line"><span style="color:#008000">     * Label</span></span>
 <span class="line"><span style="color:#008000">     */</span></span>

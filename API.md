@@ -336,6 +336,10 @@ with a `GForm`.
 ```typescript
 type Props = {
     /**
+     * Text input style variant
+     */
+    variant?: "default" | "compact";
+    /**
      * CSS classes for a decorative leading icon
      */
     icon?: string;
@@ -392,6 +396,10 @@ with a `GForm`.
 
 ```typescript
 type Props = {
+    /**
+     * Text input style variant
+     */
+    variant?: "default" | "compact";
     /**
      * CSS classes for a decorative leading icon
      */
@@ -539,6 +547,10 @@ proper email validation and mobile keyboard optimization.
 
 ```typescript
 type Props = {
+    /**
+     * Text input style variant
+     */
+    variant?: "default" | "compact";
     /**
      * CSS classes for a decorative leading icon
      */
@@ -1890,6 +1902,10 @@ Multiple errors will all be displayed.
 ```typescript
 type Props = {
     /**
+     * Compact uses smaller type and a thin neutral border.
+     */
+    variant?: "default" | "compact";
+    /**
      * CSS classes for a decorative leading icon, e.g. "fa-solid fa-envelope".
      */
     icon?: string;
@@ -1968,6 +1984,10 @@ Multiple errors will all be displayed.
 
 ```typescript
 type Props = {
+    /**
+     * Compact uses smaller type and a thin neutral border.
+     */
+    variant?: "default" | "compact";
     /**
      * Label
      */

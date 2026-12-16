@@ -27,6 +27,11 @@ defineOptions({
 
 type Props = {
     /**
+     * Compact uses smaller type and a thin neutral border.
+     * @demo
+     */
+    variant?: "default" | "compact";
+    /**
      * CSS classes for a decorative leading icon, e.g. "fa-solid fa-envelope".
      * @demo
      */
@@ -193,7 +198,7 @@ function onKeydown(e: KeyboardEvent) {
 <template>
     <div
         class="g-text-input-wrap"
-        :class="{ 'g-text-input-has-error': hasErrors }"
+        :class="{ 'g-text-input-has-error': hasErrors, 'g-text-input-compact': variant === 'compact' }"
     >
         <label
             v-if="props.label"
@@ -311,6 +316,35 @@ g-text-input {
     margin-inline-start: 0.6875rem;
     color: var(--g-surface-600);
     font-size: 0.875rem;
+}
+.g-text-input-compact {
+    .g-text-input-label {
+        margin-bottom: 0.375rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+    .g-text-input-instructions {
+        margin: 0 0 0.5rem;
+        color: var(--g-surface-700);
+        font-size: 0.75rem;
+    }
+    .g-text-input-field-wrapper {
+        min-height: 40px;
+        box-sizing: border-box;
+        border: 1px solid var(--g-surface-800);
+    }
+    .g-text-input {
+        min-width: 0;
+        padding: 0.5rem 0.6875rem;
+        font-size: 0.875rem;
+    }
+    .g-text-input-prefix,
+    .g-text-input-suffix {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        font-size: 0.8125rem;
+    }
 }
 .g-text-input-has-error {
     .g-text-input-field-wrapper {

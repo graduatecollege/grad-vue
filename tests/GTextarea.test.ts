@@ -5,6 +5,15 @@ import { mnt, testAccessibility } from "./test-utils";
 
 describe("GTextarea", () => {
     describe("Functional Tests", () => {
+        it("uses the compact border without changing the radius", async () => {
+            const wrapper = mnt(GTextarea, { props: { label: "Comments" } });
+            const textarea = wrapper.instance.getByRole("textbox", { name: "Comments" }).element();
+            const radius = getComputedStyle(textarea).borderRadius;
+            expect(getComputedStyle(textarea).borderTopWidth).toBe("2px");
+            wrapper.setProps({ variant: "compact" });
+            await expect.poll(() => getComputedStyle(textarea).borderTopWidth).toBe("1px");
+            expect(getComputedStyle(textarea).borderRadius).toBe(radius);
+        });
         it("renders with placeholder", async () => {
             const wrapper = mnt(GTextarea, {
                 props: {

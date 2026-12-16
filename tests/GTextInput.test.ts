@@ -4,13 +4,25 @@ import { mnt, testAccessibility } from "./test-utils";
 
 describe("GTextInput", () => {
     describe("Functional Tests", () => {
-        it("renders a decorative leading icon on request", async () => {
+        it("opts into compact styling independently of the decorative icon", async () => {
             const wrapper = mnt(GTextInput, { props: { label: "Distance", prefix: "~", suffix: "miles" } });
             const input = wrapper.instance.getByRole("textbox", { name: "Distance" }).element();
             const field = input.parentElement!;
+            const radius = getComputedStyle(field).borderRadius;
             expect(field.querySelector(".g-text-input-icon")).toBeNull();
+            expect(getComputedStyle(field).borderTopWidth).toBe("2px");
+
             wrapper.setProps({ icon: "fa-solid fa-location-dot" });
             await expect.element(wrapper.instance.locator(".fa-solid.fa-location-dot")).toHaveAttribute("aria-hidden", "true");
+            expect(getComputedStyle(field).borderTopWidth).toBe("2px");
+
+            wrapper.setProps({ variant: "compact" });
+            await expect.poll(() => getComputedStyle(field).borderTopWidth).toBe("1px");
+            expect(getComputedStyle(field).borderRadius).toBe(radius);
+            for (const text of ["~", "miles"]) {
+                const addon = wrapper.instance.getByText(text).element();
+                expect(Math.abs(addon.getBoundingClientRect().height - field.clientHeight)).toBeLessThan(1);
+            }
         });
         it("renders with placeholder", async () => {
             const wrapper = mnt(GTextInput, {
