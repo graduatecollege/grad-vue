@@ -207,13 +207,6 @@ function onKeydown(e: KeyboardEvent) {
             >{{ props.label
             }}<span v-if="props.required" class="g-text-input-required" aria-hidden="true"> *</span></label
         >
-        <div
-            v-if="$slots.instructions || instructions"
-            :id="'instructions-' + id"
-            class="g-text-input-instructions"
-        >
-            <slot name="instructions">{{ instructions }}</slot>
-        </div>
         <div :class="[{
             'g-text-input-field-wrapper': true,
         }, `g-text-input-field-wrapper--${name || 'nameless'}`]">
@@ -249,6 +242,13 @@ function onKeydown(e: KeyboardEvent) {
                 props.suffix
             }}</span>
         </div>
+        <div
+            v-if="$slots.instructions || instructions"
+            :id="'instructions-' + id"
+            class="g-text-input-instructions"
+        >
+            <slot name="instructions">{{ instructions }}</slot>
+        </div>
         <GFormErrorMessages
             :errors="displayErrors"
             :id="'error-message-' + id"
@@ -273,7 +273,7 @@ g-text-input {
     color: var(--g-danger-600);
 }
 .g-text-input-instructions {
-    margin: 0 0 0.75em 0.5em;
+    margin-block-start: 0.5em;
     color: var(--g-surface-800);
 }
 .g-text-input-field-wrapper {
@@ -324,7 +324,7 @@ g-text-input {
         font-weight: 600;
     }
     .g-text-input-instructions {
-        margin: 0 0 0.5rem;
+        margin-block-start: 0.375rem;
         color: var(--g-surface-700);
         font-size: 0.75rem;
     }

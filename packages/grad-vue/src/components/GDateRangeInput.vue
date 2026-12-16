@@ -13,7 +13,7 @@ export default {};
 </script>
 
 <script setup lang="ts">
-import { ref, watch, toRef } from "vue";
+import { ref, watch, toRef, useId } from "vue";
 import GDateInput from "./GDateInput.vue";
 import { useFormField } from "../compose/useFormField.ts";
 
@@ -86,6 +86,7 @@ const model = defineModel<DateRange>({
 
 const startDate = ref<string | null>(model.value.start || null);
 const endDate = ref<string | null>(model.value.end || null);
+const id = useId();
 
 // Use form field composable for form registration and error handling
 const { displayErrors } = useFormField({
@@ -117,15 +118,14 @@ watch(
 </script>
 
 <template>
-    <div class="g-date-range-input">
-        <div v-if="props.label" class="g-date-range-input__label">
+    <div
+        class="g-date-range-input"
+        role="group"
+        :aria-labelledby="props.label ? `label-${id}` : undefined"
+        :aria-describedby="props.instructions ? `instructions-${id}` : undefined"
+    >
+        <div v-if="props.label" :id="`label-${id}`" class="g-date-range-input__label">
             {{ props.label }}<span v-if="props.required" class="g-date-range-input__required" aria-hidden="true"> *</span>
-        </div>
-        <div
-            v-if="props.instructions"
-            class="g-date-range-input__instructions"
-        >
-            {{ props.instructions }}
         </div>
         <div class="g-date-range-input__fields">
             <GDateInput
@@ -142,6 +142,13 @@ watch(
                 :required="props.required"
                 class="g-date-range-input__field"
             />
+        </div>
+        <div
+            v-if="props.instructions"
+            :id="`instructions-${id}`"
+            class="g-date-range-input__instructions"
+        >
+            {{ props.instructions }}
         </div>
         <div v-if="displayErrors.length > 0" class="g-date-range-input__errors" role="alert">
             <div
@@ -175,7 +182,6 @@ g-date-range-input {
 }
 
 .g-date-range-input__instructions {
-    margin: 0 0 0.25em 0.5em;
     color: var(--g-surface-800);
 }
 

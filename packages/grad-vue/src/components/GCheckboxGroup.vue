@@ -44,7 +44,7 @@ type Props = {
      */
     options: CheckboxOption[];
     /**
-     * Instructions shown below the legend
+     * Instructions shown below the options
      * @demo
      */
     instructions?: string;
@@ -188,12 +188,6 @@ function inputAriaAttrs(option: CheckboxOption, index: number): Record<string, s
             {{ label }}<span v-if="required" class="g-checkbox-group__required" aria-hidden="true">&nbsp;*</span>
         </div>
 
-        <div
-            v-if="instructions"
-            :id="instructionsId"
-            class="g-checkbox-group__instructions"
-        >{{ instructions }}</div>
-
         <div class="g-checkbox-group__options">
             <div
                 v-for="(option, index) in options"
@@ -232,6 +226,12 @@ function inputAriaAttrs(option: CheckboxOption, index: number): Record<string, s
             </div>
         </div>
 
+        <div
+            v-if="instructions"
+            :id="instructionsId"
+            class="g-checkbox-group__instructions"
+        >{{ instructions }}</div>
+
         <GFormErrorMessages
             :errors="displayErrors"
             :id="errorId"
@@ -265,7 +265,7 @@ g-checkbox-group {
 }
 
 .g-checkbox-group__instructions {
-    margin: 0 0 0.75em 0.5em;
+    margin-block-start: 0.5em;
     color: var(--g-surface-800);
     clear: both;
 }

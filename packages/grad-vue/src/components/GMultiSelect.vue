@@ -87,7 +87,7 @@ type Props = {
      */
     errors?: string[];
     /**
-     * Instructions shown below the label
+     * Instructions shown below the control
      * @demo
      */
     instructions?: string;
@@ -328,13 +328,6 @@ const describedBy = computed(() => {
             {{ label }}<span v-if="required" class="g-multiselect-required" aria-hidden="true"> *</span>
         </label>
         <div
-            v-if="instructions"
-            :id="instructionsId"
-            class="g-multiselect-instructions"
-        >
-            {{ instructions }}
-        </div>
-        <div
             ref="controlRef"
             class="g-multiselect-control"
             :class="{ 'g-multiselect-control--disabled': disabled }"
@@ -475,8 +468,13 @@ const describedBy = computed(() => {
                 </template>
             </div>
         </div>
-
-
+        <div
+            v-if="instructions"
+            :id="instructionsId"
+            class="g-multiselect-instructions"
+        >
+            {{ instructions }}
+        </div>
         <GFormErrorMessages :errors="displayErrors" :id="errorId" />
     </div>
 </template>
@@ -501,7 +499,7 @@ g-multi-select {
 }
 
 .g-multiselect-instructions {
-    margin: 0 0 0.5em 0;
+    margin-block-start: 0.5em;
     color: var(--g-surface-800);
 }
 

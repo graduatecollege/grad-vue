@@ -158,14 +158,6 @@ const selectedFileNames = computed(() => model.value.map((f) => f.name));
             class="g-file-input-box"
             :class="{ 'g-file-input-box--disabled': disabled }"
         >
-            <div v-if="instructions" class="g-file-input-box-header">
-                <span
-                    :id="'instructions-' + id"
-                    class="g-file-input-instructions"
-                    >{{ instructions }}</span
-                >
-            </div>
-
             <input
                 :id="id"
                 type="file"
@@ -210,6 +202,9 @@ const selectedFileNames = computed(() => model.value.map((f) => f.name));
             </ul>
         </div>
 
+        <div v-if="instructions" :id="'instructions-' + id" class="g-file-input-instructions">
+            {{ instructions }}
+        </div>
         <GFormErrorMessages :errors="allErrors" :id="'error-message-' + id" />
     </div>
 </template>
@@ -254,13 +249,6 @@ g-file-input {
     background: var(--g-danger-100);
 }
 
-.g-file-input-box-header {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    color: var(--g-surface-700);
-}
-
 .g-file-input-upload-icon {
     flex-shrink: 0;
     height: 2em;
@@ -273,6 +261,7 @@ g-file-input {
 }
 
 .g-file-input-instructions {
+    margin-block-start: 0.5em;
     font-size: 0.9em;
     color: var(--g-surface-900);
 }

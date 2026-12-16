@@ -197,13 +197,6 @@ function onPaste(e: ClipboardEvent) {
             >{{ props.label
             }}<span v-if="props.required" class="g-textarea-required" aria-hidden="true"> *</span></label
         >
-        <div
-            v-if="$slots.instructions || instructions"
-            :id="'instructions-' + id"
-            class="g-textarea-instructions"
-        >
-            <slot name="instructions">{{ instructions }}</slot>
-        </div>
         <textarea
             ref="textareaEl"
             :value="model ?? ''"
@@ -237,6 +230,13 @@ function onPaste(e: ClipboardEvent) {
         >
             {{ (model ?? '').length }} / {{ props.maxlength }}
         </div>
+        <div
+            v-if="$slots.instructions || instructions"
+            :id="'instructions-' + id"
+            class="g-textarea-instructions"
+        >
+            <slot name="instructions">{{ instructions }}</slot>
+        </div>
         <GFormErrorMessages
             :errors="displayErrors"
             :id="'error-message-' + id"
@@ -264,7 +264,7 @@ g-textarea {
 }
 
 .g-textarea-instructions {
-    margin: 0 0 0.75em 0.5em;
+    margin-block-start: 0.5em;
     color: var(--g-surface-800);
 }
 
@@ -294,7 +294,7 @@ g-textarea {
         font-weight: 600;
     }
     .g-textarea-instructions {
-        margin: 0 0 0.5rem;
+        margin-block-start: 0.375rem;
         color: var(--g-surface-700);
         font-size: 0.75rem;
     }

@@ -29,7 +29,7 @@ const options = [
                 },
                 instructions: {
                     type: 'string',
-                    label: 'Instructions shown below the legend',
+                    label: 'Instructions shown below the options',
                     default: ''
                 },
                 required: {
@@ -55,7 +55,7 @@ const options = [
 <span class="line"><span style="color:#008000">     */</span></span>
 <span class="line"><span style="color:#001080">    options</span><span style="color:#000000">: </span><span style="color:#267F99">CheckboxOption</span><span style="color:#000000">[];</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>
-<span class="line"><span style="color:#008000">     * Instructions shown below the legend</span></span>
+<span class="line"><span style="color:#008000">     * Instructions shown below the options</span></span>
 <span class="line"><span style="color:#008000">     */</span></span>
 <span class="line"><span style="color:#001080">    instructions</span><span style="color:#000000">?: </span><span style="color:#267F99">string</span><span style="color:#000000">;</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>

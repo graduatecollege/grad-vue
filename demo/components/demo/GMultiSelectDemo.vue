@@ -67,7 +67,7 @@ const collegeOptions = [
                 },
                 instructions: {
                     type: 'string',
-                    label: 'Instructions shown below the label',
+                    label: 'Instructions shown below the control',
                     default: null
                 }
             }"
@@ -120,7 +120,7 @@ const collegeOptions = [
 <span class="line"><span style="color:#008000">     */</span></span>
 <span class="line"><span style="color:#001080">    errors</span><span style="color:#000000">?: </span><span style="color:#267F99">string</span><span style="color:#000000">[];</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>
-<span class="line"><span style="color:#008000">     * Instructions shown below the label</span></span>
+<span class="line"><span style="color:#008000">     * Instructions shown below the control</span></span>
 <span class="line"><span style="color:#008000">     */</span></span>
 <span class="line"><span style="color:#001080">    instructions</span><span style="color:#000000">?: </span><span style="color:#267F99">string</span><span style="color:#000000">;</span></span>
 <span class="line"><span style="color:#008000">    /**</span></span>

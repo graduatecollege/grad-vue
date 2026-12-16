@@ -261,7 +261,7 @@ type Props = {
      */
     options: CheckboxOption[];
     /**
-     * Instructions shown below the legend
+     * Instructions shown below the options
      */
     instructions?: string;
     /**
@@ -1025,7 +1025,7 @@ type Props = {
      */
     errors?: string[];
     /**
-     * Instructions shown below the label
+     * Instructions shown below the control
      */
     instructions?: string;
     /**
