@@ -85,7 +85,7 @@ function handleSend(content: object) {
 <li>Optional expanded composer toggled with <kbd>Ctrl+Shift+F</kbd></li>
 <li>Undo/redo support</li>
 </ul>
-<p> <strong>Note</strong>: This component is part of the <code>@illinois-grad/grad-vue-rte</code> package, which includes Tiptap dependencies.</p>
+<p><strong>Note</strong>: This component is part of the <code>@illinois-grad/grad-vue-rte</code> package, which includes Tiptap dependencies.</p>
 </template>
             <template #default="{ props }">
                 <div class="demo-container">

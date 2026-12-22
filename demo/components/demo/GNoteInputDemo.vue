@@ -55,7 +55,7 @@ const note = ref<object | "">("");
 <li>Always visible toolbar for formatting</li>
 <li>Undo/redo support</li>
 </ul>
-<p> <strong>Note</strong>: This component is part of the <code>@illinois-grad/grad-vue-rte</code> package, which includes Tiptap dependencies.</p>
+<p><strong>Note</strong>: This component is part of the <code>@illinois-grad/grad-vue-rte</code> package, which includes Tiptap dependencies.</p>
 </template>
             <template #default="{ props }">
                 <div class="demo-container">
