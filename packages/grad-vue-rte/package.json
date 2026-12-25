@@ -38,17 +38,17 @@
         "watch": "vite build --watch"
     },
     "dependencies": {
-        "@tiptap/core": "^3.35.2",
-        "@tiptap/extension-bold": "^3.35.2",
-        "@tiptap/extension-document": "^3.35.2",
-        "@tiptap/extension-italic": "^3.35.2",
-        "@tiptap/extension-list": "^3.35.2",
-        "@tiptap/extension-paragraph": "^3.35.2",
-        "@tiptap/extension-placeholder": "^3.35.2",
-        "@tiptap/extension-text": "^3.35.2",
-        "@tiptap/extension-heading": "^3.35.2",
+        "@tiptap/core": "^3.35.3",
+        "@tiptap/extension-bold": "^3.35.3",
+        "@tiptap/extension-document": "^3.35.3",
+        "@tiptap/extension-italic": "^3.35.3",
+        "@tiptap/extension-list": "^3.35.3",
+        "@tiptap/extension-paragraph": "^3.35.3",
+        "@tiptap/extension-placeholder": "^3.35.3",
+        "@tiptap/extension-text": "^3.35.3",
+        "@tiptap/extension-heading": "^3.35.3",
         "@tiptap/extensions": "^3.35.2",
-        "@tiptap/vue-3": "^3.35.2",
+        "@tiptap/vue-3": "^3.35.3",
         "@vueuse/core": "^15",
         "@vueuse/integrations": "^15",
         "focus-trap": "^8",
@@ -59,6 +59,6 @@
         "typescript": "^6.0.3",
         "vite": "^8.4.4",
         "vite-plugin-dts": "^5.1.2",
-        "vue-tsc": "^3.4.3"
+        "vue-tsc": "^3.4.4"
     }
 }
