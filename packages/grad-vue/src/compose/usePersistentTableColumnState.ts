@@ -1,4 +1,4 @@
-import type { TableColumn, TableColumnState, TableColumnStateValue, TableRow } from "@illinois-grad/grad-vue";
+import type { TableColumn, TableColumnState, TableColumnStateValue, TableRow } from "../components/table/TableColumn";
 import { useLocalStorage } from "@vueuse/core";
 import { toValue, type MaybeRefOrGetter, watch } from "vue";
 
