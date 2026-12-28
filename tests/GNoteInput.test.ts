@@ -117,6 +117,40 @@ describe("GNoteInput", () => {
                 }],
             });
         });
+
+        it("splits a heading inside a list item when Enter replaces all its text", async () => {
+            const { container } = mnt(GNoteInput, {
+                props: {
+                    headingLevels: [2],
+                    modelValue: {
+                        type: "doc",
+                        content: [{
+                            type: "bulletList",
+                            content: [{
+                                type: "listItem",
+                                content: [
+                                    { type: "paragraph", content: [{ type: "text", text: "List item" }] },
+                                    { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "abc" }] },
+                                ],
+                            }],
+                        }],
+                    },
+                },
+            });
+
+            const item = container.getByRole("listitem");
+            const heading = item.getByRole("heading", { name: "abc" });
+            await heading.click();
+            const text = heading.element().firstChild!;
+            document.getSelection()!.setBaseAndExtent(text, 0, text, 3);
+            await userEvent.keyboard("{Enter}");
+
+            expect(Array.from(item.element().children, (child) => [child.tagName, child.textContent])).toEqual([
+                ["P", "List item"],
+                ["H2", ""],
+                ["P", ""],
+            ]);
+        });
     });
 
     describe("Accessibility Tests", () => {
